@@ -13,6 +13,7 @@ Current packages:
 - `zsh/` -> `~/.zshrc`
 - `wezterm/` -> `~/.wezterm.lua`
 - `conky/` -> `~/.config/conky/`
+- `hypr/` -> `~/.config/hypr/`
 
 ## Repository Layout
 
@@ -30,6 +31,7 @@ If you work inside `nvim/.config/nvim/`, also follow [nvim/.config/nvim/AGENTS.m
 - Keep changes scoped to the package the user asked to modify. Do not refactor unrelated dotfiles.
 - Treat symlink targets as user environment state. Prefer editing files in this repository rather than touching files directly under `$HOME`.
 - Avoid embedding machine-specific paths, usernames, or host-only assumptions unless the repository already depends on them intentionally.
+- Hyprland (0.56.2 here, >=0.55 in general) loads `hypr/.config/hypr/hyprland.lua` as its config — hyprlang/`.conf` syntax is deprecated upstream. Edit `hyprland.lua` only. `hyprland.conf.bak` is a disabled legacy file kept for reference; do not edit it and do not rename it back to `hyprland.conf` (a live `.conf` alongside the `.lua` is ignored by Hyprland, but keeping both active is confusing).
 
 ## Stow Workflow
 

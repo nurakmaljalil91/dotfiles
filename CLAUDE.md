@@ -14,6 +14,7 @@ A dotfiles repository managed with GNU Stow. Each top-level directory is a Stow 
 | `tmux/` | `~/.tmux.conf` | Mouse support, scroll-to-copy-mode |
 | `zsh/` | `~/.zshrc` | zsh-autosuggestions, fnm (Node), oh-my-posh (atomic theme) |
 | `wezterm/` | `~/.wezterm.lua` | JetBrainsMono Nerd Font, Catppuccin Mocha, WebGpu renderer |
+| `hypr/` | `~/.config/hypr/` | Hyprland compositor config — **`hyprland.lua` only** (Hyprland >=0.55 deprecated the old `.conf`/hyprlang format; `hyprland.conf.bak` is inactive, kept for reference — do not edit it) |
 
 ## Stow Workflow
 
