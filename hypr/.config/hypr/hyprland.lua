@@ -130,15 +130,26 @@ for i = 1, 10 do
     local key = i % 10
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 end
-for i = 1, 4 do
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+
+-- Move/resize windows with mainMod + LMB/RMB and dragging (from official example)
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Relative workspace switch (confirmed pattern: focus({workspace = "e+1"}))
 hl.bind(mainMod .. " + SHIFT + H",     hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + L",     hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.focus({ workspace = "e+1" }))
+
+-- Move window to prev/next workspace, creating it if empty ("r" = relative by ID)
+hl.bind(mainMod .. " + CONTROL + SHIFT + H",     hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(mainMod .. " + CONTROL + SHIFT + L",     hl.dsp.window.move({ workspace = "r+1" }))
+hl.bind(mainMod .. " + CONTROL + SHIFT + left",  hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(mainMod .. " + CONTROL + SHIFT + right", hl.dsp.window.move({ workspace = "r+1" }))
 
 -- Clipboard
 hl.bind("CONTROL + ALT + V", hl.dsp.exec_cmd(
