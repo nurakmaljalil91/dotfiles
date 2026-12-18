@@ -15,3 +15,14 @@ export FNM_PATH="$HOME/.local/share/fnm"
 export PATH="$FNM_PATH:$PATH"
 eval "$(fnm env --use-on-cd --shell zsh)"
 eval "$(atuin init zsh)"
+
+# Cerxos MCP credentials
+[ -f ~/.config/cerxos/env ] && source ~/.config/cerxos/env
+
+# Flutter SDK
+export PATH="$HOME/development/flutter/bin:$PATH"
+
+# Android SDK (command-line setup, no Android Studio)
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+export CHROME_EXECUTABLE="/usr/bin/google-chrome-stable"
