@@ -7,7 +7,9 @@
         "ext/workspaces"
     ],
     "modules-center": [
-        "clock"
+        "clock",
+        "clock#london",
+        "custom/weather"
     ],
     "modules-right": [
         "network",
@@ -32,8 +34,22 @@
 
     // ── Center ──────────────────────────────────────────
     "clock": {
+        "locale": "en_US.UTF-8",
         "format": "󰥔 {:%H:%M   󰃭 %a, %d %b %Y}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "clock#london": {
+        "locale": "en_US.UTF-8",
+        "timezone": "Europe/London",
+        "format": "󰥔 LDN {:%H:%M}",
+        "tooltip-format": "London ({:%Z})\n{:%a, %d %b %Y %H:%M}"
+    },
+    "custom/weather": {
+        "exec": "python3 ~/.config/waybar/scripts/weather.py",
+        "return-type": "json",
+        "interval": 600,
+        "signal": 8,
+        "on-click": "python3 ~/.config/waybar/scripts/weather.py --clear-cache && pkill -RTMIN+8 waybar"
     },
 
     // ── Right ──────────────────────────────────────────

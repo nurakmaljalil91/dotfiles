@@ -79,6 +79,25 @@ window#waybar.hidden {
     font-weight: 500;
 }
 
+/* ── Weather pill ────────────────────────────────────────────────── */
+#custom-weather {
+    margin: 4px 5px;
+    padding: 6px 16px;
+    background-color: #1b2023;
+    border-radius: 20px;
+    color: #b3cad4;
+    font-weight: 500;
+}
+
+#custom-weather:hover {
+    background-color: #252b2d;
+}
+
+#custom-weather.offline,
+#custom-weather.stale {
+    color: #8a9296;
+}
+
 /* ── Network pill ────────────────────────────────────────────────── */
 #network {
     margin: 4px 5px;
